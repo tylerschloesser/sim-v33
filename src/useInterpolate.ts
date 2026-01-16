@@ -6,9 +6,9 @@ import type { AppState } from './state'
 import { useRaf } from './useRaf'
 import { Vec2 } from './vec2'
 
-const INTERP_THRESHOLD = 1e4
-const INTERP_EXP = 1.5
-const INTERP_SCALE = 10
+const INTERP_THRESHOLD = 1e-4
+const INTERP_EXP = 1.6
+const INTERP_SCALE = 0.8
 
 function interpolateVec2(
   interpolated: Interpolated<Vec2>,
