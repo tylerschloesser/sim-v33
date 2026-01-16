@@ -4,6 +4,11 @@ import {
 } from './interpolated'
 import { Vec2 } from './vec2'
 
+export interface Node {
+  position: Vec2
+  radius: number
+}
+
 export interface AppState {
   viewport: Vec2
   camera: Interpolated<Vec2>
@@ -11,10 +16,7 @@ export interface AppState {
     pointerId: number
     prev: Vec2
   } | null
-  nodes: {
-    position: Vec2
-    radius: number
-  }[]
+  nodes: Node[]
 }
 
 export function initState(): AppState {
