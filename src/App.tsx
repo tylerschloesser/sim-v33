@@ -12,32 +12,27 @@ export function App() {
         {state.tick}
       </div>
       <div className="grid grid-cols-[1fr_2fr]">
+        <div className="h-[75svh]"></div>
         <div></div>
-        <div className="overflow-hidden">
-          <div className="flex flex-col">
-            <div className="h-[75svh]"></div>
-            <div className={clsx('flex flex-col')}>
-              <CardGroup>
-                <Card>
-                  <div className="flex flex-col h-full">
-                    <div className="flex-1"></div>
-                    <Button
-                      onClick={() => {
-                        console.log('Button clicked')
-                      }}
-                    >
-                      TODO
-                    </Button>
-                  </div>
-                </Card>
-                <Card>Test 1.2</Card>
-                <Card>Test 1.3</Card>
-                <Card>Test 1.4</Card>
-              </CardGroup>
+        <CardGroup>
+          <Card>
+            <div className="flex flex-col h-full">
+              <div className="flex-1"></div>
+              <Button
+                onClick={() => {
+                  console.log('Button clicked')
+                }}
+              >
+                TODO
+              </Button>
             </div>
-            <div className="h-[75svh]"></div>
-          </div>
-        </div>
+          </Card>
+          <Card>Test 1.2</Card>
+          <Card>Test 1.3</Card>
+          <Card>Test 1.4</Card>
+        </CardGroup>
+        <div className="h-[75svh]"></div>
+        <div></div>
       </div>
     </>
   )
@@ -69,17 +64,22 @@ type CardGroupProps = React.PropsWithChildren<unknown>
 
 function CardGroup({ children }: CardGroupProps) {
   return (
-    <div
-      className={clsx(
-        'overflow-scroll',
-        'snap-x snap-mandatory',
-        'flex',
-        'h-[25svh]',
-        'p-4',
-      )}
-    >
-      {children}
-    </div>
+    <>
+      <div>TODO</div>
+
+      <div
+        className={clsx(
+          'overflow-scroll',
+          'snap-x snap-mandatory',
+          'scroll-p-8',
+          'flex',
+          'h-[25svh]',
+          'gap-4 p-4',
+        )}
+      >
+        {children}
+      </div>
+    </>
   )
 }
 
@@ -92,7 +92,7 @@ function Card({ children }: CardProps) {
         'bg-white/10',
         'border border-white/20',
         'rounded-lg',
-        'w-full shrink-0',
+        'w-[50svw] shrink-0',
         'p-4',
         'snap-start',
       )}
