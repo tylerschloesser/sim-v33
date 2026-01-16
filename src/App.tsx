@@ -1,11 +1,13 @@
 import { useImmer } from 'use-immer'
 import { AppCanvas } from './AppCanvas'
 import { type AppState, initState } from './state'
+import { useDrag } from './useDrag'
 import { useTicker } from './useTicker'
 
 export function App() {
   const [state, setState] = useImmer<AppState>(initState)
   useTicker(setState)
+  useDrag(setState)
   return (
     <>
       <div className="fixed top-0 left-0 opacity-50 p-1 text-xs font-mono">
