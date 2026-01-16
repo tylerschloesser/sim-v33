@@ -1,3 +1,4 @@
+import { CHUNK_SIZE } from './constants'
 import {
   initInterpolated,
   type Interpolated,
@@ -16,6 +17,7 @@ interface Tile {
 type ChunkId = `${number},${number}`
 
 interface Chunk {
+  id: ChunkId
   tiles: Tile[]
 }
 
@@ -60,5 +62,28 @@ export function initState(): AppState {
     chunks: {},
   }
 
+  initChunks(state)
+
   return state
+}
+
+function initChunks(state: AppState) {
+  const id: ChunkId = `0,0`
+
+  const tiles: Tile[] = new Array(CHUNK_SIZE ** 2)
+
+  for (let y = 0; y < CHUNK_SIZE; y++) {
+    for (let x = 0; x < CHUNK_SIZE; x++) {
+      const index = y * CHUNK_SIZE + x
+      const isEven = (x + y) % 2 === 0
+      tiles[index] = {
+        color: isEven ? '#ddd' : '#bbb',
+      }
+    }
+  }
+
+  state.chunks[id] = {
+    id,
+    tiles,
+  }
 }
