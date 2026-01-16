@@ -9,6 +9,16 @@ export interface Node {
   radius: number
 }
 
+interface Tile {
+  color: string
+}
+
+type ChunkId = `${number},${number}`
+
+interface Chunk {
+  tiles: Tile[]
+}
+
 export interface AppState {
   tick: number
   viewport: Vec2
@@ -19,6 +29,7 @@ export interface AppState {
     prev: Vec2
   } | null
   nodes: Node[]
+  chunks: Record<ChunkId, Chunk>
 }
 
 export function initState(): AppState {
@@ -36,7 +47,7 @@ export function initState(): AppState {
       radius: 40,
     },
   ]
-  return {
+  const state: AppState = {
     tick: 0,
     viewport: new Vec2(
       window.innerWidth,
@@ -46,5 +57,8 @@ export function initState(): AppState {
     cursor: initInterpolated(Vec2.ZERO),
     drag: null,
     nodes,
+    chunks: {},
   }
+
+  return state
 }
