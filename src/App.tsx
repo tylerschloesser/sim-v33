@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useImmer } from 'use-immer'
 import { type AppState, initState } from './state'
 
@@ -9,6 +10,26 @@ export function App() {
     .div(2)
     .sub(state.camera)
   const transform = `translate(${tx}, ${ty})`
+
+  useEffect(() => {
+    function onWheel(e: WheelEvent) {
+      e.preventDefault()
+      setState((draft) => {
+        draft.camera = draft.camera.add({
+          x: e.deltaX,
+          y: e.deltaY,
+        })
+      })
+    }
+
+    window.addEventListener('wheel', onWheel, {
+      passive: false,
+    })
+
+    return () => {
+      window.removeEventListener('wheel', onWheel)
+    }
+  }, [])
 
   return (
     <svg width={state.viewport.x} height={state.viewport.y}>
