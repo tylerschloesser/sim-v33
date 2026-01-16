@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import invariant from 'tiny-invariant'
 import type { Updater } from 'use-immer'
-import { setInterpolatedCurrent } from './interpolated'
 import type { AppState, Node } from './state'
 import { Vec2 } from './vec2'
 
@@ -42,10 +41,8 @@ export function useDrag(setState: Updater<AppState>) {
           }
         } else if (draft.drag.pointerId === e.pointerId) {
           const delta = position.sub(draft.drag.prev)
-          setInterpolatedCurrent(
-            draft.camera,
-            draft.camera.current.sub(delta),
-          )
+          draft.camera.target = draft.camera.current =
+            draft.camera.current.sub(delta)
           draft.drag.prev = position
         }
       })
@@ -59,11 +56,7 @@ export function useDrag(setState: Updater<AppState>) {
             draft.nodes,
             draft.camera.current,
           )
-          setInterpolatedCurrent(
-            draft.camera,
-            closestNode.position,
-          )
-
+          draft.camera.target = closestNode.position
           draft.drag = null
         }
       })

@@ -11,18 +11,3 @@ export function initInterpolated<T>(
     target: value,
   }
 }
-
-export function setInterpolatedCurrent<T>(
-  interpolated: Interpolated<T>,
-  value: T,
-) {
-  interpolated.current = value
-  interpolated.target = value
-}
-
-export function setInterpolatedTarget<T>(
-  interpolated: Interpolated<T>,
-  value: T,
-) {
-  interpolated.target = value
-}

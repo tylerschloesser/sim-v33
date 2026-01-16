@@ -22,6 +22,9 @@ export class Vec2 {
   }
 
   isEqual(other: Vec2): boolean {
+    if (this === other) {
+      return true
+    }
     return this.x === other.x && this.y === other.y
   }
 
