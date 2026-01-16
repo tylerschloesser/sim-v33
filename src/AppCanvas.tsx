@@ -1,3 +1,4 @@
+import { ChunkContainer } from './ChunkContainer'
 import type { AppState } from './state'
 
 interface AppCanvasProps {
@@ -9,29 +10,12 @@ export function AppCanvas({ state }: AppCanvasProps) {
     .div(2)
     .sub(state.camera.current)
   const transform = `translate(${tx}, ${ty})`
-  const { nodes } = state
 
   return (
     <svg width={state.viewport.x} height={state.viewport.y}>
       <g transform={transform}>
-        <circle
-          cx={state.cursor.current.x}
-          cy={state.cursor.current.y}
-          r={50}
-          stroke="blue"
-          strokeWidth="3"
-          fill="transparent"
-        />
-        {nodes.map((node, index) => (
-          <circle
-            key={index}
-            cx={node.position.x}
-            cy={node.position.y}
-            r={node.radius}
-            stroke="black"
-            strokeWidth="3"
-            fill="red"
-          />
+        {Object.values(state.chunks).map((chunk) => (
+          <ChunkContainer key={chunk.id} chunk={chunk} />
         ))}
       </g>
     </svg>

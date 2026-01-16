@@ -10,13 +10,13 @@ export interface Node {
   radius: number
 }
 
-interface Tile {
+export interface Tile {
   color: string
 }
 
-type ChunkId = `${number},${number}`
+export type ChunkId = `${number},${number}`
 
-interface Chunk {
+export interface Chunk {
   id: ChunkId
   tiles: Tile[]
 }
