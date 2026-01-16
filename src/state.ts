@@ -10,6 +10,7 @@ export interface Node {
 }
 
 export interface AppState {
+  tick: number
   viewport: Vec2
   camera: Interpolated<Vec2>
   drag: {
@@ -35,6 +36,7 @@ export function initState(): AppState {
     },
   ]
   return {
+    tick: 0,
     viewport: new Vec2(
       window.innerWidth,
       window.innerHeight,
