@@ -43,6 +43,14 @@ export function App() {
           />
         ))}
       </g>
+      <circle
+        cx={state.viewport.x / 2}
+        cy={state.viewport.y / 2}
+        r={50}
+        stroke="blue"
+        strokeWidth="3"
+        fill="transparent"
+      />
     </svg>
   )
 }
