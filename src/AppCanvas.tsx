@@ -14,6 +14,14 @@ export function AppCanvas({ state }: AppCanvasProps) {
   return (
     <svg width={state.viewport.x} height={state.viewport.y}>
       <g transform={transform}>
+        <circle
+          cx={state.cursor.current.x}
+          cy={state.cursor.current.y}
+          r={50}
+          stroke="blue"
+          strokeWidth="3"
+          fill="transparent"
+        />
         {nodes.map((node, index) => (
           <circle
             key={index}
@@ -25,14 +33,6 @@ export function AppCanvas({ state }: AppCanvasProps) {
             fill="red"
           />
         ))}
-        <circle
-          cx={state.cursor.current.x}
-          cy={state.cursor.current.y}
-          r={50}
-          stroke="blue"
-          strokeWidth="3"
-          fill="transparent"
-        />
       </g>
     </svg>
   )
