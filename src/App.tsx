@@ -36,9 +36,20 @@ export function App() {
       })
     }
 
+    function onPointerUp(e: PointerEvent) {
+      e.preventDefault()
+      setState((draft) => {
+        if (draft.drag?.pointerId === e.pointerId) {
+          draft.drag = null
+        }
+      })
+    }
+
     // prettier-ignore
     {
       window.addEventListener('pointermove', onPointerMove, { signal })
+      window.addEventListener('pointerup', onPointerUp, { signal })
+      window.addEventListener('pointercancel', onPointerUp, { signal })
     }
 
     return () => {
