@@ -40,10 +40,26 @@ export function useDrag(setState: Updater<AppState>) {
             prev: position,
           }
         } else if (draft.drag.pointerId === e.pointerId) {
-          const delta = position.sub(draft.drag.prev)
-          draft.camera.target = draft.camera.current =
-            draft.camera.current.sub(delta)
-          draft.drag.prev = position
+          {
+            const delta = position.sub(draft.drag.prev)
+            draft.camera.target = draft.camera.current =
+              draft.camera.current.sub(delta)
+            draft.drag.prev = position
+          }
+
+          {
+            const closestNode = getClosestNode(
+              draft.nodes,
+              draft.camera.current,
+            )
+            const delta = draft.camera.target.sub(
+              closestNode.position,
+            )
+
+            draft.cursor.target = closestNode.position.add(
+              delta.mul(0.25),
+            )
+          }
         }
       })
     }
