@@ -11,22 +11,42 @@ export function App() {
       <div className="fixed top-0 left-0 opacity-50 p-1 text-xs font-mono">
         {state.tick}
       </div>
-      <div className="flex flex-col">
-        <div
-          className={clsx(
-            'h-svh',
-            'flex flex-col-reverse',
-            'p-4 pb-2',
-          )}
-        >
-          <Card>Test 1</Card>
-        </div>
-        <div className="flex flex-col gap-4 p-4 pt-2">
-          <Card>Test 2</Card>
-          <Card>Test 3</Card>
+      <div className={clsx('flex')}>
+        <div className="flex-1"></div>
+        <div className="flex-2">
+          <div className="flex flex-col">
+            <div className="h-[75svh]"></div>
+            <div className={clsx('flex flex-col')}>
+              <CardGroup>
+                <Card>Test 1.1</Card>
+                <Card>Test 1.2</Card>
+                <Card>Test 1.3</Card>
+                <Card>Test 1.4</Card>
+              </CardGroup>
+            </div>
+            <div className="h-[75svh]"></div>
+          </div>
         </div>
       </div>
     </>
+  )
+}
+
+type CardGroupProps = React.PropsWithChildren<unknown>
+
+function CardGroup({ children }: CardGroupProps) {
+  return (
+    <div
+      className={clsx(
+        'overflow-scroll',
+        'snap-x snap-mandatory',
+        'flex',
+        'h-[25svh]',
+        'p-4',
+      )}
+    >
+      {children}
+    </div>
   )
 }
 
@@ -39,7 +59,9 @@ function Card({ children }: CardProps) {
         'bg-white/10',
         'border border-white/20',
         'rounded-lg',
+        'w-full shrink-0',
         'p-4',
+        'snap-start',
       )}
     >
       {children}
