@@ -2,6 +2,6 @@ bunx concurrently \
   --kill-others-on-fail \
   --prefix-colors gray \
   --names prettier,lint,tsc \
-  "bun prettier --check --cache ." \
+  "bun prettier --check --cache . --log-level error" \
   "bun run lint" \
   "bun run typecheck"
