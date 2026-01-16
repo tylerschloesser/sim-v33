@@ -11,14 +11,25 @@ export function App() {
       <div className="fixed top-0 left-0 opacity-50 p-1 text-xs font-mono">
         {state.tick}
       </div>
-      <div className={clsx('flex')}>
-        <div className="flex-1"></div>
-        <div className="flex-2">
+      <div className="grid grid-cols-[1fr_2fr]">
+        <div></div>
+        <div className="overflow-hidden">
           <div className="flex flex-col">
             <div className="h-[75svh]"></div>
             <div className={clsx('flex flex-col')}>
               <CardGroup>
-                <Card>Test 1.1</Card>
+                <Card>
+                  <div className="flex flex-col h-full">
+                    <div className="flex-1"></div>
+                    <Button
+                      onClick={() => {
+                        console.log('Button clicked')
+                      }}
+                    >
+                      TODO
+                    </Button>
+                  </div>
+                </Card>
                 <Card>Test 1.2</Card>
                 <Card>Test 1.3</Card>
                 <Card>Test 1.4</Card>
@@ -29,6 +40,28 @@ export function App() {
         </div>
       </div>
     </>
+  )
+}
+
+type ButtonProps = React.PropsWithChildren<{
+  onClick: () => void
+}>
+
+function Button({ onClick, children }: ButtonProps) {
+  return (
+    <button
+      onClick={onClick}
+      className={clsx(
+        'bg-blue-600',
+        'hover:bg-blue-700',
+        'text-white',
+        'font-bold',
+        'py-2 px-4',
+        'rounded',
+      )}
+    >
+      {children}
+    </button>
   )
 }
 
