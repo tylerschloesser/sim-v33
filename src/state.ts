@@ -13,6 +13,7 @@ export interface AppState {
   tick: number
   viewport: Vec2
   camera: Interpolated<Vec2>
+  cursor: Interpolated<Vec2>
   drag: {
     pointerId: number
     prev: Vec2
@@ -42,6 +43,7 @@ export function initState(): AppState {
       window.innerHeight,
     ),
     camera: initInterpolated(Vec2.ZERO),
+    cursor: initInterpolated(Vec2.ZERO),
     drag: null,
     nodes,
   }

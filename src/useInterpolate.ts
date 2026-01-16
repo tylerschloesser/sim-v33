@@ -46,6 +46,9 @@ export function useInterpolate(
       setState((draft) => {
         invariant(draft.camera.current instanceof Vec2)
         interpolateVec2(draft.camera, dt)
+
+        invariant(draft.cursor.current instanceof Vec2)
+        interpolateVec2(draft.cursor, dt)
       })
     },
     [setState],

@@ -57,6 +57,7 @@ export function useDrag(setState: Updater<AppState>) {
             draft.camera.current,
           )
           draft.camera.target = closestNode.position
+          draft.cursor.target = closestNode.position
           draft.drag = null
         }
       })
