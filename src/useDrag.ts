@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import invariant from 'tiny-invariant'
 import type { Updater } from 'use-immer'
 import { setInterpolatedCurrent } from './interpolated'
 import type { AppState } from './state'
@@ -36,6 +37,29 @@ export function useDrag(setState: Updater<AppState>) {
       e.preventDefault()
       setState((draft) => {
         if (draft.drag?.pointerId === e.pointerId) {
+          const firstNode = draft.nodes[0]
+          invariant(firstNode)
+          const closestNode = {
+            node: firstNode,
+            distance: firstNode.position
+              .sub(draft.camera.current)
+              .length(),
+          }
+          for (let i = 1; i < draft.nodes.length; i++) {
+            const node = draft.nodes[i]
+            const distance = node.position
+              .sub(draft.camera.current)
+              .length()
+            if (distance < closestNode.distance) {
+              closestNode.node = node
+              closestNode.distance = distance
+            }
+          }
+          setInterpolatedCurrent(
+            draft.camera,
+            closestNode.node.position,
+          )
+
           draft.drag = null
         }
       })
