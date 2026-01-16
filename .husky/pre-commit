@@ -4,4 +4,4 @@ bunx concurrently \
   --names prettier,lint,tsc \
   "bun prettier --check --cache ." \
   "bun run lint" \
-  "bun tsc -b"
+  "bun run typecheck"

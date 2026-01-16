@@ -8,6 +8,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bun run build` - TypeScript compilation + Vite production build
 - `bun run lint` - ESLint code quality checks
 - `bun run preview` - Preview production build
+- `bun run check` - Auto-fix formatting/lint and run type checks (run after code changes)
+
+## After Code Changes
+
+Run `bun run check` after making code changes to auto-fix formatting, lint issues, and verify type safety.
 
 ## Architecture
 
