@@ -57,17 +57,35 @@ export function App() {
     }
   }, [])
 
+  const nodes = [
+    {
+      position: new Vec2(0, 0),
+      radius: 40,
+    },
+    {
+      position: new Vec2(200, 0),
+      radius: 40,
+    },
+    {
+      position: new Vec2(-200, 0),
+      radius: 40,
+    },
+  ]
+
   return (
     <svg width={state.viewport.x} height={state.viewport.y}>
       <g transform={transform}>
-        <circle
-          cx={0}
-          cy={0}
-          r="40"
-          stroke="black"
-          strokeWidth="3"
-          fill="red"
-        />
+        {nodes.map((node, index) => (
+          <circle
+            key={index}
+            cx={node.position.x}
+            cy={node.position.y}
+            r={node.radius}
+            stroke="black"
+            strokeWidth="3"
+            fill="red"
+          />
+        ))}
       </g>
     </svg>
   )
