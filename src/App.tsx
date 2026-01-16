@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useImmer } from 'use-immer'
 import { type AppState, initState } from './state'
+import { Vec2 } from './vec2'
 
 export function App() {
   const [state, setState] = useImmer<AppState>(initState)
@@ -12,22 +13,36 @@ export function App() {
   const transform = `translate(${tx}, ${ty})`
 
   useEffect(() => {
-    function onWheel(e: WheelEvent) {
+    const controller = new AbortController()
+    const { signal } = controller
+
+    function onPointerMove(e: PointerEvent) {
       e.preventDefault()
       setState((draft) => {
-        draft.camera = draft.camera.add({
-          x: e.deltaX,
-          y: e.deltaY,
-        })
+        if (!(e.buttons & 1)) {
+          return
+        }
+        const position = new Vec2(e.clientX, e.clientY)
+        if (!draft.drag) {
+          draft.drag = {
+            pointerId: e.pointerId,
+            prev: position,
+          }
+        } else if (draft.drag.pointerId === e.pointerId) {
+          const delta = position.sub(draft.drag.prev)
+          draft.camera = draft.camera.sub(delta)
+          draft.drag.prev = position
+        }
       })
     }
 
-    window.addEventListener('wheel', onWheel, {
-      passive: false,
-    })
+    // prettier-ignore
+    {
+      window.addEventListener('pointermove', onPointerMove, { signal })
+    }
 
     return () => {
-      window.removeEventListener('wheel', onWheel)
+      controller.abort()
     }
   }, [])
 

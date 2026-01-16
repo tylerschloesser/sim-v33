@@ -3,6 +3,10 @@ import { Vec2 } from './vec2'
 export interface AppState {
   viewport: Vec2
   camera: Vec2
+  drag: {
+    pointerId: number
+    prev: Vec2
+  } | null
 }
 
 export function initState(): AppState {
@@ -12,5 +16,6 @@ export function initState(): AppState {
       window.innerHeight,
     ),
     camera: Vec2.ZERO,
+    drag: null,
   }
 }
