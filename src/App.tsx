@@ -10,7 +10,7 @@ export function App() {
 
   const { x: tx, y: ty } = state.viewport
     .div(2)
-    .sub(state.camera)
+    .sub(state.camera.current)
   const transform = `translate(${tx}, ${ty})`
 
   const nodes = [

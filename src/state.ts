@@ -1,8 +1,12 @@
+import {
+  initInterpolated,
+  type Interpolated,
+} from './interpolated'
 import { Vec2 } from './vec2'
 
 export interface AppState {
   viewport: Vec2
-  camera: Vec2
+  camera: Interpolated<Vec2>
   drag: {
     pointerId: number
     prev: Vec2
@@ -15,7 +19,7 @@ export function initState(): AppState {
       window.innerWidth,
       window.innerHeight,
     ),
-    camera: Vec2.ZERO,
+    camera: initInterpolated(Vec2.ZERO),
     drag: null,
   }
 }

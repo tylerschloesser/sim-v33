@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import type { Updater } from 'use-immer'
+import { setInterpolatedCurrent } from './interpolated'
 import type { AppState } from './state'
 import { Vec2 } from './vec2'
 
@@ -22,7 +23,10 @@ export function useDrag(setState: Updater<AppState>) {
           }
         } else if (draft.drag.pointerId === e.pointerId) {
           const delta = position.sub(draft.drag.prev)
-          draft.camera = draft.camera.sub(delta)
+          setInterpolatedCurrent(
+            draft.camera,
+            draft.camera.current.sub(delta),
+          )
           draft.drag.prev = position
         }
       })
