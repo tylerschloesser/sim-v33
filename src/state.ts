@@ -2,6 +2,7 @@ import { Vec2 } from './vec2'
 
 export interface AppState {
   viewport: Vec2
+  camera: Vec2
 }
 
 export function initState(): AppState {
@@ -10,5 +11,6 @@ export function initState(): AppState {
       window.innerWidth,
       window.innerHeight,
     ),
+    camera: Vec2.ZERO,
   }
 }
