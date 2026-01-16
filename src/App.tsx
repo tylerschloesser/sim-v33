@@ -2,12 +2,14 @@ import { useImmer } from 'use-immer'
 import { type AppState, initState } from './state'
 import { useDrag } from './useDrag'
 import { useInterpolate } from './useInterpolate'
+import { useVoidTouchstart } from './useVoidTouchstart'
 
 export function App() {
   const [state, setState] = useImmer<AppState>(initState)
 
   useDrag(setState)
   useInterpolate(setState)
+  useVoidTouchstart()
 
   const { x: tx, y: ty } = state.viewport
     .div(2)
