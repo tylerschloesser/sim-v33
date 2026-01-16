@@ -1,2 +1,7 @@
-bun prettier --check --cache .
-bun tsc -b
+bunx concurrently \
+  --kill-others-on-fail \
+  --prefix-colors gray \
+  --names prettier,lint,tsc \
+  "bun prettier --check --cache ." \
+  "bun run lint" \
+  "bun tsc -b"
