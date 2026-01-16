@@ -1,7 +1,6 @@
 import { useImmer } from 'use-immer'
 import { type AppState, initState } from './state'
 import { useDrag } from './useDrag'
-import { Vec2 } from './vec2'
 
 export function App() {
   const [state, setState] = useImmer<AppState>(initState)
@@ -12,21 +11,7 @@ export function App() {
     .div(2)
     .sub(state.camera.current)
   const transform = `translate(${tx}, ${ty})`
-
-  const nodes = [
-    {
-      position: new Vec2(0, 0),
-      radius: 40,
-    },
-    {
-      position: new Vec2(200, 0),
-      radius: 40,
-    },
-    {
-      position: new Vec2(-200, 0),
-      radius: 40,
-    },
-  ]
+  const { nodes } = state
 
   return (
     <svg width={state.viewport.x} height={state.viewport.y}>

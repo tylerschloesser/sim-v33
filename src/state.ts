@@ -11,9 +11,27 @@ export interface AppState {
     pointerId: number
     prev: Vec2
   } | null
+  nodes: {
+    position: Vec2
+    radius: number
+  }[]
 }
 
 export function initState(): AppState {
+  const nodes = [
+    {
+      position: new Vec2(0, 0),
+      radius: 40,
+    },
+    {
+      position: new Vec2(200, 0),
+      radius: 40,
+    },
+    {
+      position: new Vec2(-200, 0),
+      radius: 40,
+    },
+  ]
   return {
     viewport: new Vec2(
       window.innerWidth,
@@ -21,5 +39,6 @@ export function initState(): AppState {
     ),
     camera: initInterpolated(Vec2.ZERO),
     drag: null,
+    nodes,
   }
 }
